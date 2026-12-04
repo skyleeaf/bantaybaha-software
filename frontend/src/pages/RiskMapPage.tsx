@@ -9,6 +9,7 @@ import { Sparkline } from "../components/Sparkline";
 import { EmptyState, ErrorNotice, Loading } from "../components/ui";
 import { usePoll } from "../hooks/usePoll";
 import { api } from "../lib/api";
+import { SEVERITY_VAR, SEVERITY_VIVID } from "../lib/flood";
 
 function RoadCard({
   section,
@@ -20,8 +21,13 @@ function RoadCard({
   return (
     <Link
       to={`/roads/${section.code}`}
-      className="group block rounded-[6px] border border-line bg-surface p-4 transition-transform hover:-translate-y-0.5 hover:border-line-strong"
+      className="group relative block overflow-hidden rounded-[6px] border border-line bg-surface p-4 transition-transform hover:-translate-y-0.5 hover:border-line-strong"
     >
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[3px]"
+        style={{ background: SEVERITY_VIVID[section.passability.color] }}
+      />
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-3">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[3px] bg-ink font-mono text-[15px] font-semibold text-paper">
@@ -41,7 +47,10 @@ function RoadCard({
 
       <div className="mt-4 flex items-end justify-between gap-3">
         <p className="flex items-baseline gap-1.5">
-          <span className="num text-[34px] font-medium leading-none">
+          <span
+            className="num text-[34px] font-medium leading-none"
+            style={{ color: SEVERITY_VAR[section.passability.color] }}
+          >
             {formatDepth(section.current_depth_cm)}
           </span>
           <span className="font-mono text-[12px] text-muted">cm</span>

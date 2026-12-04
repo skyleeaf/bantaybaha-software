@@ -1,4 +1,4 @@
-import { bandPosition, type Severity } from "../lib/flood";
+import { SEVERITY_VIVID, bandPosition, type Severity } from "../lib/flood";
 
 const SEGMENTS: { color: Severity; from: number; to: number; label: string }[] = [
   { color: "green", from: 0, to: 25, label: "<15" },
@@ -6,12 +6,7 @@ const SEGMENTS: { color: Severity; from: number; to: number; label: string }[] =
   { color: "red", from: 66.67, to: 100, label: ">40" },
 ];
 
-const FILL: Record<Severity, string> = {
-  green: "var(--color-signal-green)",
-  amber: "var(--color-signal-amber)",
-  red: "var(--color-signal-red)",
-  gray: "var(--color-signal-gray)",
-};
+const FILL: Record<Severity, string> = SEVERITY_VIVID;
 
 export function DepthGauge({ depth }: { depth: number | null }) {
   const position = bandPosition(depth);
@@ -26,13 +21,13 @@ export function DepthGauge({ depth }: { depth: number | null }) {
               left: `${segment.from}%`,
               width: `${segment.to - segment.from}%`,
               background: FILL[segment.color],
-              opacity: 0.24,
+              opacity: 0.6,
             }}
           />
         ))}
         {position !== null && (
           <span
-            className="absolute top-[-3px] h-[14px] w-[2px] rounded-[1px] bg-ink shadow-[0_0_0_1px_var(--color-surface)]"
+            className="absolute top-[-4px] h-[16px] w-[2.5px] rounded-[1px] bg-ink shadow-[0_0_0_2px_var(--color-surface)]"
             style={{ left: `calc(${position}% - 1px)` }}
             aria-hidden="true"
           />

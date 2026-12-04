@@ -7,7 +7,7 @@ import { PassabilityBadge } from "../components/PassabilityBadge";
 import { EmptyState, ErrorNotice, Loading, SectionHeading } from "../components/ui";
 import { usePoll } from "../hooks/usePoll";
 import { api } from "../lib/api";
-import { BANDS } from "../lib/flood";
+import { BANDS, SEVERITY_VAR } from "../lib/flood";
 import { formatAge, formatClock, formatDate, formatDepth } from "../lib/format";
 import type {
   CommunityReport,
@@ -101,7 +101,10 @@ export function RoadDetailPage() {
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-4">
             <p className="flex items-baseline gap-2">
-              <span className="num text-[54px] font-medium leading-none">
+              <span
+                className="num text-[54px] font-medium leading-none"
+                style={{ color: SEVERITY_VAR[section.passability.color] }}
+              >
                 {formatDepth(section.current_depth_cm)}
               </span>
               <span className="font-mono text-[15px] text-muted">cm</span>

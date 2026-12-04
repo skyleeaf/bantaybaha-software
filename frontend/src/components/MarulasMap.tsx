@@ -1,9 +1,10 @@
-import { useEffect } from "react";
+import { Fragment, useEffect } from "react";
 import { LatLngBounds } from "leaflet";
 import { MapContainer, Polyline, TileLayer, Tooltip, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import { formatDepth } from "../lib/format";
-import { SEVERITY_HEX, parseGeometry, sectionsBounds } from "../lib/geo";
+import { SEVERITY_VIVID } from "../lib/flood";
+import { parseGeometry, sectionsBounds } from "../lib/geo";
 import type { RoadSection } from "../lib/types";
 
 function FitBounds({ sections }: { sections: RoadSection[] }) {
@@ -41,24 +42,42 @@ export function MarulasMap({ sections, onSelect, heightClassName = "h-[460px]" }
         {sections.map((section) => {
           const positions = parseGeometry(section.geometry_json);
           if (positions.length < 2) return null;
-          const colour = SEVERITY_HEX[section.passability.color] ?? SEVERITY_HEX.gray;
+          const colour =
+            SEVERITY_VIVID[section.passability.color] ?? SEVERITY_VIVID.gray;
           return (
-            <Polyline
-              key={section.road_section_id}
-              positions={positions}
-              pathOptions={{ color: colour, weight: 8, opacity: 0.92, lineCap: "round" }}
-              eventHandlers={{
-                click: () => onSelect?.(section),
-                mouseover: (event) => event.target.setStyle({ weight: 11 }),
-                mouseout: (event) => event.target.setStyle({ weight: 8 }),
-              }}
-            >
-              <Tooltip permanent direction="center" className="road-label">
-                <strong>{section.code}</strong>
-                {" · "}
-                {formatDepth(section.current_depth_cm)} cm
-              </Tooltip>
-            </Polyline>
+            <Fragment key={section.road_section_id}>
+              <Polyline
+                positions={positions}
+                interactive={false}
+                pathOptions={{
+                  color: "#fbfaf6",
+                  weight: 13,
+                  opacity: 0.95,
+                  lineCap: "round",
+                  interactive: false,
+                }}
+              />
+              <Polyline
+                positions={positions}
+                pathOptions={{
+                  color: colour,
+                  weight: 7,
+                  opacity: 1,
+                  lineCap: "round",
+                }}
+                eventHandlers={{
+                  click: () => onSelect?.(section),
+                  mouseover: (event) => event.target.setStyle({ weight: 9 }),
+                  mouseout: (event) => event.target.setStyle({ weight: 7 }),
+                }}
+              >
+                <Tooltip permanent direction="center" className="road-label">
+                  <strong>{section.code}</strong>
+                  {" · "}
+                  {formatDepth(section.current_depth_cm)} cm
+                </Tooltip>
+              </Polyline>
+            </Fragment>
           );
         })}
       </MapContainer>
@@ -75,7 +94,10 @@ export function MarulasMap({ sections, onSelect, heightClassName = "h-[460px]" }
             <li key={colour} className="flex items-center gap-1.5">
               <span
                 className="h-2 w-4 rounded-[1px]"
-                style={{ background: SEVERITY_HEX[colour] }}
+                style={{
+                  background: SEVERITY_VIVID[colour as keyof typeof SEVERITY_VIVID],
+                  boxShadow: "0 0 0 1.5px var(--color-surface)",
+                }}
                 aria-hidden="true"
               />
               <span className="font-mono">{label}</span>

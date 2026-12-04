@@ -29,10 +29,3 @@ export function parseGeometry(geometryJson: string): LatLng[] {
 export function sectionsBounds(sections: RoadSection[]): LatLng[] {
   return sections.flatMap((section) => parseGeometry(section.geometry_json));
 }
-
-export const SEVERITY_HEX: Record<string, string> = {
-  green: "#1c7a4b",
-  amber: "#a96300",
-  red: "#ae2a1f",
-  gray: "#767f7c",
-};

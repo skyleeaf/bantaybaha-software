@@ -75,9 +75,18 @@ export function bandPosition(depthCm: number | null | undefined): number | null 
   return Math.max(0, Math.min(100, (depthCm / 60) * 100));
 }
 
+/** Darker text-safe tones for labels and numerals on paper. */
 export const SEVERITY_VAR: Record<Severity, string> = {
-  green: "var(--signal-green)",
-  amber: "var(--signal-amber)",
-  red: "var(--signal-red)",
-  gray: "var(--signal-gray)",
+  green: "var(--color-signal-green)",
+  amber: "var(--color-signal-amber)",
+  red: "var(--color-signal-red)",
+  gray: "var(--color-signal-gray)",
+};
+
+/** Saturated cartographic tones for map strokes, dots and gauges. */
+export const SEVERITY_VIVID: Record<Severity, string> = {
+  green: "#00a36c",
+  amber: "#d97a00",
+  red: "#e0202b",
+  gray: "#7c8783",
 };

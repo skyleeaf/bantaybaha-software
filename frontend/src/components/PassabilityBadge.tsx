@@ -1,3 +1,4 @@
+import { SEVERITY_VAR, SEVERITY_VIVID } from "../lib/flood";
 import type { Severity } from "../lib/types";
 
 interface Props {
@@ -7,37 +8,28 @@ interface Props {
   solid?: boolean;
 }
 
-const VAR: Record<Severity, string> = {
-  green: "var(--color-signal-green)",
-  amber: "var(--color-signal-amber)",
-  red: "var(--color-signal-red)",
-  gray: "var(--color-signal-gray)",
-};
-
-const SOFT: Record<Severity, string> = {
-  green: "color-mix(in srgb, var(--color-signal-green) 11%, var(--color-surface))",
-  amber: "color-mix(in srgb, var(--color-signal-amber) 12%, var(--color-surface))",
-  red: "color-mix(in srgb, var(--color-signal-red) 10%, var(--color-surface))",
-  gray: "color-mix(in srgb, var(--color-signal-gray) 10%, var(--color-surface))",
-};
+function softTint(colour: string): string {
+  return `color-mix(in srgb, ${colour} 12%, var(--color-surface))`;
+}
 
 export function PassabilityBadge({ color, label, size = "md", solid = false }: Props) {
+  const vivid = SEVERITY_VIVID[color];
   return (
     <span
       className={`inline-flex items-center gap-2 rounded-[3px] border font-medium ${
         size === "sm" ? "px-2 py-[3px] text-[11px]" : "px-2.5 py-1 text-[12.5px]"
       }`}
       style={{
-        borderColor: `color-mix(in srgb, ${VAR[color]} 42%, transparent)`,
-        background: solid ? VAR[color] : SOFT[color],
-        color: solid ? "#fbfaf6" : VAR[color],
+        borderColor: `color-mix(in srgb, ${vivid} 58%, transparent)`,
+        background: solid ? vivid : softTint(vivid),
+        color: solid ? "#fbfaf6" : SEVERITY_VAR[color],
       }}
       data-severity={color}
     >
       <span
         aria-hidden="true"
         className={`rounded-full ${size === "sm" ? "h-1.5 w-1.5" : "h-2 w-2"}`}
-        style={{ background: solid ? "#fbfaf6" : VAR[color] }}
+        style={{ background: solid ? "#fbfaf6" : vivid }}
       />
       {label}
     </span>
