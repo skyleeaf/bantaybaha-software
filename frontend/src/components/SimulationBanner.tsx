@@ -13,16 +13,15 @@ export function SimulationBanner() {
         <span className="shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-bright">
           Simulation
         </span>
-        <p className="text-[11.5px] leading-snug text-[#d8d5c9] sm:text-[12.5px]">
+        <p className="text-[11px] leading-snug text-[#d8d5c9] sm:text-[12.5px]">
           <strong className="font-semibold text-[#f4f1e8]">
             Historical Storm Replay Simulation Mode
           </strong>
-          <span className="hidden sm:inline">
+          <span>
             {" "}
             — depths, forecasts and passability are simulated research outputs and
             must not be used as official emergency advisories.
           </span>
-          <span className="sm:hidden"> — simulated research output.</span>
         </p>
       </div>
     </div>

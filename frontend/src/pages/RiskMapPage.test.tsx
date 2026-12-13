@@ -80,16 +80,26 @@ describe("RiskMapPage", () => {
       </MemoryRouter>,
     );
 
+    // The corridor name is rendered twice by design: once in the mobile
+    // quick-status strip and once in the desktop sidebar. CSS shows one.
     await waitFor(() =>
-      expect(screen.getByText("MacArthur Highway — Tullahan Approach")).toBeInTheDocument(),
+      expect(
+        screen.getAllByText("MacArthur Highway — Tullahan Approach").length,
+      ).toBeGreaterThan(0),
     );
-    expect(screen.getByText("Tullahan Riverside — Marulas Interior")).toBeInTheDocument();
-    expect(screen.getByText("98.1")).toBeInTheDocument();
+    expect(
+      screen.getAllByText("Tullahan Riverside — Marulas Interior").length,
+    ).toBeGreaterThan(0);
+    expect(screen.getAllByText("98.1").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Not passable to light vehicles").length).toBeGreaterThan(0);
     expect(screen.getAllByText("Unavailable").length).toBeGreaterThan(0);
-    expect(screen.getByText("Typhoon Ulysses (Nov 2020)")).toBeInTheDocument();
+    // The compact mobile status strip and the desktop replay card both render
+    // the active scenario and its clock; CSS shows one per breakpoint.
+    expect(
+      screen.getAllByText("Typhoon Ulysses (Nov 2020)").length,
+    ).toBeGreaterThan(0);
     // 21:59 UTC is 05:59 in Asia/Manila.
-    expect(screen.getByText("05:59")).toBeInTheDocument();
+    expect(screen.getAllByText("05:59").length).toBeGreaterThan(0);
     expect(screen.getByText("Map placeholder")).toBeInTheDocument();
   });
 });

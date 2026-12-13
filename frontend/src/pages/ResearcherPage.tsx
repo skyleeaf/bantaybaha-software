@@ -111,7 +111,7 @@ export function ResearcherPage() {
       )}
 
       <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr]">
-        <section>
+        <section className="min-w-0">
           <h2 className="mb-3 font-display text-[19px] font-semibold">Archived storm scenarios</h2>
           {scenariosPoll.loading && !scenariosPoll.data ? (
             <Loading label="Loading scenarios" />
@@ -166,7 +166,7 @@ export function ResearcherPage() {
           </div>
         </section>
 
-        <section className="card p-5">
+        <section className="card min-w-0 p-5">
           <div className="flex items-baseline justify-between">
             <h2 className="font-display text-[19px] font-semibold">Replay control</h2>
             <span className="chip">{run ? `Run #${run.run_id}` : "idle"}</span>
@@ -281,7 +281,7 @@ export function ResearcherPage() {
           <EmptyState
             title="No verified benchmark artifact"
             action={
-              <code className="block rounded-[3px] bg-ink px-3 py-2 font-mono text-[12px] text-paper">
+              <code className="block max-w-full overflow-x-auto whitespace-nowrap rounded-[3px] bg-ink px-3 py-2 font-mono text-[12px] text-paper">
                 backend/.venv/bin/python ml/scripts/train_quantile_gru.py
               </code>
             }
@@ -298,7 +298,7 @@ export function ResearcherPage() {
                     key={key}
                     type="button"
                     onClick={() => setSectionTab(key)}
-                    className={`min-h-[36px] rounded-[3px] px-3 text-[12.5px] font-medium ${
+                    className={`min-h-[44px] rounded-[3px] px-3 text-[12.5px] font-medium ${
                       sectionTab === key ? "bg-ink text-paper" : "text-ink-soft"
                     }`}
                     aria-pressed={sectionTab === key}
@@ -314,8 +314,8 @@ export function ResearcherPage() {
               ))}
             </div>
 
-            <div className="overflow-x-auto rounded-[5px] border border-line bg-surface">
-              <table className="table-base">
+            <div className="table-shell overflow-x-auto rounded-[5px] border border-line bg-surface">
+              <table className="table-base table-stack">
                 <caption className="sr-only">
                   Held-out benchmark metrics by horizon for Section {sectionTab.endsWith("A") ? "A" : "B"}
                 </caption>
@@ -339,17 +339,27 @@ export function ResearcherPage() {
                         <th scope="row" className="num text-left font-medium">
                           +{horizon} min
                         </th>
-                        <td><MetricCell value={gru?.mae_cm} unit="cm" /></td>
-                        <td><MetricCell value={gru?.rmse_cm} unit="cm" /></td>
-                        <td><MetricCell value={gru?.pinball_cm} unit="cm" /></td>
-                        <td>
+                        <td data-label="GRU MAE">
+                          <MetricCell value={gru?.mae_cm} unit="cm" />
+                        </td>
+                        <td data-label="GRU RMSE">
+                          <MetricCell value={gru?.rmse_cm} unit="cm" />
+                        </td>
+                        <td data-label="GRU pinball">
+                          <MetricCell value={gru?.pinball_cm} unit="cm" />
+                        </td>
+                        <td data-label="Coverage 80%">
                           <MetricCell
                             value={gru?.coverage_80 !== null && gru?.coverage_80 !== undefined ? gru.coverage_80 * 100 : null}
                             unit="%"
                           />
                         </td>
-                        <td><MetricCell value={row?.persistence?.mae_cm} unit="cm" /></td>
-                        <td><MetricCell value={row?.linear_trend?.mae_cm} unit="cm" /></td>
+                        <td data-label="Persistence MAE">
+                          <MetricCell value={row?.persistence?.mae_cm} unit="cm" />
+                        </td>
+                        <td data-label="Linear MAE">
+                          <MetricCell value={row?.linear_trend?.mae_cm} unit="cm" />
+                        </td>
                       </tr>
                     );
                   })}

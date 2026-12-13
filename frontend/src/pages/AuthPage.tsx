@@ -38,9 +38,9 @@ export function AuthPage() {
 
   return (
     <div className="wrap grid gap-10 py-12 lg:grid-cols-[1fr_1fr] lg:py-16">
-      <div className="enter max-w-lg">
+      <div className="enter min-w-0 max-w-lg">
         <p className="eyebrow mb-3">Account access</p>
-        <h1 className="text-[34px] leading-[1.05] tracking-[-0.03em]">
+        <h1 className="text-[30px] leading-[1.05] tracking-[-0.03em] sm:text-[34px]">
           Report what the road looks like.
         </h1>
         <p className="mt-4 text-[15px] leading-relaxed text-ink-soft">
@@ -69,9 +69,9 @@ export function AuthPage() {
         </Link>
       </div>
 
-      <div className="enter enter-delay-1">
+      <div className="enter enter-delay-1 min-w-0">
         <div className="card mx-auto max-w-md p-5 sm:p-6">
-          <div className="mb-5 inline-flex rounded-[4px] border border-line bg-surface-2/50 p-0.5">
+          <div className="mb-5 flex w-full rounded-[4px] border border-line bg-surface-2/50 p-0.5 sm:inline-flex sm:w-auto">
             {(["login", "register"] as const).map((value) => (
               <button
                 key={value}
@@ -80,7 +80,7 @@ export function AuthPage() {
                   setMode(value);
                   setError(null);
                 }}
-                className={`min-h-[38px] rounded-[3px] px-4 text-[13px] font-semibold ${
+                className={`min-h-[44px] flex-1 rounded-[3px] px-4 text-[13px] font-semibold sm:flex-none ${
                   mode === value ? "bg-ink text-paper" : "text-ink-soft"
                 }`}
                 aria-pressed={mode === value}

@@ -1,12 +1,11 @@
+import { useElementWidth } from "../hooks/useElementWidth";
 import { areaPath, linePath, scale, type Point } from "../lib/chart";
 import { formatClock, formatDepth } from "../lib/format";
 import type { ForecastsResponse } from "../lib/types";
 
-const W = 760;
-const H = 280;
-const PAD = { top: 22, right: 16, bottom: 34, left: 44 };
-
 export function ForecastFanChart({ forecasts }: { forecasts: ForecastsResponse }) {
+  const { ref, width } = useElementWidth<HTMLElement>(760);
+
   if (!forecasts.available || forecasts.horizons.length === 0) {
     const reason =
       forecasts.reason === "warmup"
@@ -23,6 +22,15 @@ export function ForecastFanChart({ forecasts }: { forecasts: ForecastsResponse }
       </div>
     );
   }
+
+  const W = width;
+  const H = width < 480 ? 270 : 280;
+  const PAD = {
+    top: 22,
+    right: width < 480 ? 10 : 16,
+    bottom: 32,
+    left: width < 480 ? 36 : 44,
+  };
 
   const horizons = forecasts.horizons;
   const gru = horizons.map((h) => h.models.quantile_gru);
@@ -65,7 +73,7 @@ export function ForecastFanChart({ forecasts }: { forecasts: ForecastsResponse }
     .filter((point): point is Point & { index: number } => point !== null);
 
   return (
-    <figure className="w-full">
+    <figure ref={ref} className="w-full">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
@@ -86,7 +94,7 @@ export function ForecastFanChart({ forecasts }: { forecasts: ForecastsResponse }
               x={PAD.left - 8}
               y={y(tick) + 3.5}
               textAnchor="end"
-              className="fill-[var(--color-muted)] font-mono text-[10px]"
+              className="fill-[var(--color-muted)] font-mono text-[11px]"
             >
               {tick}
             </text>
@@ -129,7 +137,7 @@ export function ForecastFanChart({ forecasts }: { forecasts: ForecastsResponse }
               x={x(index)}
               y={H - 12}
               textAnchor="middle"
-              className="fill-[var(--color-ink-soft)] font-mono text-[10.5px]"
+              className="fill-[var(--color-ink-soft)] font-mono text-[11px]"
             >
               +{horizon.horizon_min} min
             </text>
@@ -138,7 +146,7 @@ export function ForecastFanChart({ forecasts }: { forecasts: ForecastsResponse }
                 x={x(index)}
                 y={y(gru[index]!.q50 ?? 0) - 10}
                 textAnchor="middle"
-                className="fill-[var(--color-brand)] font-mono text-[10px] font-medium"
+                className="fill-[var(--color-brand)] font-mono text-[11px] font-medium"
               >
                 {formatDepth(gru[index]!.q50)}
               </text>
@@ -166,7 +174,7 @@ export function ForecastFanChart({ forecasts }: { forecasts: ForecastsResponse }
           <span className="h-0.5 w-5 border-t-2 border-dotted border-ink-soft" aria-hidden="true" />
           Linear trend
         </span>
-        <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+        <span className="ml-auto font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
           Issued {formatClock(forecasts.issue_time)}
         </span>
       </figcaption>

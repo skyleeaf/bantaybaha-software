@@ -26,7 +26,12 @@ interface Props {
 
 export function MarulasMap({ sections, onSelect, heightClassName = "h-[460px]" }: Props) {
   return (
-    <div className={`relative overflow-hidden rounded-[6px] border border-line-strong ${heightClassName}`}>
+    <div className={`relative isolate overflow-hidden rounded-[6px] border border-line-strong ${heightClassName}`}>
+      <p className="sr-only">
+        Map of Road Sections A and B in Barangay Marulas. The colored lines show
+        simulated MMDA passability: green below 15 centimeters, amber from 15 to 40
+        centimeters, red above 40 centimeters, and gray while unavailable.
+      </p>
       <MapContainer
         center={[14.6782, 120.9795]}
         zoom={15}
@@ -82,9 +87,9 @@ export function MarulasMap({ sections, onSelect, heightClassName = "h-[460px]" }
         })}
       </MapContainer>
 
-      <div className="pointer-events-none absolute bottom-3 left-3 z-[500] rounded-[4px] border border-line bg-surface/95 px-3 py-2">
+      <div className="pointer-events-none absolute inset-x-3 bottom-3 z-[500] max-w-[calc(100%-1.5rem)] rounded-[4px] border border-line bg-surface/95 px-3 py-2 sm:inset-x-auto sm:left-3">
         <p className="eyebrow mb-1.5">MMDA passability</p>
-        <ul className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-ink-soft">
+        <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-[10.5px] text-ink-soft sm:flex sm:flex-wrap sm:text-[11px]">
           {[
             ["green", "< 15 cm"],
             ["amber", "15–40 cm"],
