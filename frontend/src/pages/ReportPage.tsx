@@ -104,7 +104,7 @@ export function ReportPage() {
       />
 
       <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr]">
-        <form onSubmit={submit} className="card p-5">
+        <form onSubmit={submit} className="card min-w-0 p-5">
           {!run && (
             <div className="mb-4">
               <EmptyState title="No replay is active">
@@ -169,7 +169,7 @@ export function ReportPage() {
               {STATUS_OPTIONS.map((option) => (
                 <label
                   key={option.value}
-                  className={`cursor-pointer rounded-[4px] border px-3 py-3 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-brand ${
+                  className={`min-h-[44px] cursor-pointer rounded-[4px] border px-3 py-3 transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-brand ${
                     status === option.value
                       ? "border-ink bg-surface-2/60"
                       : "border-line hover:border-line-strong"
@@ -215,7 +215,11 @@ export function ReportPage() {
           </dl>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button type="submit" className="btn btn-primary" disabled={!canSubmit}>
+            <button
+              type="submit"
+              className="btn btn-primary w-full sm:w-auto"
+              disabled={!canSubmit}
+            >
               Submit observation
             </button>
             <p className="text-[11.5px] text-muted">
@@ -224,7 +228,7 @@ export function ReportPage() {
           </div>
         </form>
 
-        <section>
+        <section className="min-w-0">
           <div className="mb-3 flex items-baseline justify-between">
             <h2 className="font-display text-[19px] font-semibold">My reports</h2>
             <span className="chip">{reports.length}</span>
@@ -267,7 +271,7 @@ export function ReportPage() {
                       report.moderation_status === "approved") && (
                       <button
                         type="button"
-                        className="btn btn-ghost mt-2.5 !min-h-[36px] !px-3 !text-[12px]"
+                        className="btn btn-ghost mt-2.5 !min-h-[44px] !px-3 !text-[12px]"
                         onClick={() => withdraw(report.report_id)}
                       >
                         Withdraw report

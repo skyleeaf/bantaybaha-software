@@ -124,7 +124,7 @@ export function AdminPage() {
                 </p>
 
                 <div className="mt-3 flex flex-wrap items-end gap-2">
-                  <div className="min-w-[220px] flex-1">
+                  <div className="w-full sm:min-w-[220px] sm:flex-1">
                     <label
                       className="label"
                       htmlFor={`reason-${report.report_id}`}
@@ -146,7 +146,7 @@ export function AdminPage() {
                   </div>
                   <button
                     type="button"
-                    className="btn btn-primary"
+                    className="btn btn-primary flex-1 sm:flex-none"
                     onClick={() => review(report.report_id, "approved")}
                     disabled={busy !== null}
                   >
@@ -154,7 +154,7 @@ export function AdminPage() {
                   </button>
                   <button
                     type="button"
-                    className="btn btn-danger"
+                    className="btn btn-danger flex-1 sm:flex-none"
                     onClick={() => review(report.report_id, "rejected")}
                     disabled={busy !== null}
                   >
@@ -178,8 +178,8 @@ export function AdminPage() {
         {usersPoll.loading && !usersPoll.data ? (
           <Loading label="Loading accounts" />
         ) : (
-          <div className="overflow-x-auto rounded-[5px] border border-line bg-surface">
-            <table className="table-base">
+          <div className="table-shell overflow-x-auto rounded-[5px] border border-line bg-surface">
+            <table className="table-base table-stack">
               <caption className="sr-only">Account roles</caption>
               <thead>
                 <tr>
@@ -193,20 +193,22 @@ export function AdminPage() {
               <tbody>
                 {users.map((account) => (
                   <tr key={account.user_id}>
-                    <td className="font-medium">
+                    <th scope="row" className="text-left font-medium">
                       {account.display_name || `Reporter-${String(account.user_id).padStart(4, "0")}`}
+                    </th>
+                    <td className="num text-ink-soft" data-label="Username">
+                      {account.username}
                     </td>
-                    <td className="num text-ink-soft">{account.username}</td>
-                    <td>
+                    <td data-label="Current role">
                       <span className="chip">{account.role}</span>
                     </td>
-                    <td>
+                    <td data-label="Assign">
                       <label className="sr-only" htmlFor={`role-${account.user_id}`}>
                         New role for {account.username}
                       </label>
                       <select
                         id={`role-${account.user_id}`}
-                        className="field !min-h-[38px] !py-1.5 !text-[13px]"
+                        className="field !min-h-[44px] !py-1.5 !text-[16px] sm:!text-[13px]"
                         value={roles[account.user_id] ?? account.role}
                         onChange={(event) =>
                           setRoles((current) => ({
@@ -222,10 +224,10 @@ export function AdminPage() {
                         ))}
                       </select>
                     </td>
-                    <td>
+                    <td data-label="">
                       <button
                         type="button"
-                        className="btn btn-ghost !min-h-[38px] !px-3 !text-[12px]"
+                        className="btn btn-ghost !min-h-[44px] !px-3 !text-[12px]"
                         onClick={() => updateRole(account.user_id)}
                         disabled={
                           busy !== null ||

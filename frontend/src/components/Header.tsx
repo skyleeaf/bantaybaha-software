@@ -60,7 +60,7 @@ export function Header() {
             <span className="font-display text-[19px] font-semibold leading-none tracking-[-0.03em]">
               BantayBaha
             </span>
-            <span className="mt-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+            <span className="mt-1 hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted min-[360px]:block">
               Barangay Marulas, Valenzuela
             </span>
           </span>
@@ -82,7 +82,7 @@ export function Header() {
               </span>
               <button
                 type="button"
-                className="btn btn-ghost !min-h-[38px] !px-3 !text-[12.5px]"
+                className="btn btn-ghost !min-h-[44px] !px-3 !text-[12.5px]"
                 onClick={() => {
                   logout();
                   navigate("/");
@@ -92,7 +92,7 @@ export function Header() {
               </button>
             </div>
           ) : (
-            <Link to="/auth" className="btn btn-primary !min-h-[38px] !px-4 !text-[13px]">
+            <Link to="/auth" className="btn btn-primary !min-h-[44px] !px-4 !text-[13px]">
               Sign in
             </Link>
           )}

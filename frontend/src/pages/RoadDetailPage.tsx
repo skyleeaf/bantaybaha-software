@@ -89,7 +89,7 @@ export function RoadDetailPage() {
       </div>
 
       <header className="mb-8 grid gap-6 border-b border-line pb-7 lg:grid-cols-[1.4fr_1fr]">
-        <div className="enter">
+        <div className="enter min-w-0">
           <div className="flex items-center gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-[3px] bg-ink font-mono text-[19px] font-semibold text-paper">
               {section.code}
@@ -124,7 +124,7 @@ export function RoadDetailPage() {
           </div>
         </div>
 
-        <dl className="enter enter-delay-1 grid grid-cols-2 gap-3 self-end">
+        <dl className="enter enter-delay-1 grid min-w-0 grid-cols-2 gap-3 self-end">
           <div className="card p-3.5">
             <dt className="eyebrow mb-1">Scenario clock</dt>
             <dd className="num text-[22px] leading-none">
@@ -151,7 +151,7 @@ export function RoadDetailPage() {
       </header>
 
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_360px]">
-        <div className="space-y-8">
+        <div className="min-w-0 space-y-8">
           <section className="enter enter-delay-1">
             <SectionHeading
               eyebrow="Nowcast · every 5 scenario minutes"
@@ -169,8 +169,8 @@ export function RoadDetailPage() {
               <>
                 <ForecastFanChart forecasts={forecasts} />
                 {forecasts.available && (
-                  <div className="mt-6 overflow-x-auto">
-                    <table className="table-base">
+                  <div className="table-shell mt-6 overflow-x-auto">
+                    <table className="table-base table-stack">
                       <caption className="sr-only">
                         Forecast values by horizon and model
                       </caption>
@@ -193,16 +193,22 @@ export function RoadDetailPage() {
                               <th scope="row" className="num text-left font-medium">
                                 +{horizon.horizon_min} min
                               </th>
-                              <td className="num">{gru ? formatDepth(gru.q10) : "—"}</td>
-                              <td className="num font-medium">{gru ? formatDepth(gru.q50) : "—"}</td>
-                              <td className="num">{gru ? formatDepth(gru.q90) : "—"}</td>
-                              <td className="num text-ink-soft">
+                              <td className="num" data-label="GRU q10">
+                                {gru ? formatDepth(gru.q10) : "—"}
+                              </td>
+                              <td className="num font-medium" data-label="GRU median">
+                                {gru ? formatDepth(gru.q50) : "—"}
+                              </td>
+                              <td className="num" data-label="GRU q90">
+                                {gru ? formatDepth(gru.q90) : "—"}
+                              </td>
+                              <td className="num text-ink-soft" data-label="Persistence">
                                 {formatDepth(horizon.models.persistence?.q50)}
                               </td>
-                              <td className="num text-ink-soft">
+                              <td className="num text-ink-soft" data-label="Linear trend">
                                 {formatDepth(horizon.models.linear_trend?.q50)}
                               </td>
-                              <td>
+                              <td data-label="Median band">
                                 <PassabilityBadge
                                   color={horizon.median_passability.color}
                                   label={horizon.median_passability.label}
@@ -234,7 +240,7 @@ export function RoadDetailPage() {
           </section>
         </div>
 
-        <aside className="space-y-6">
+        <aside className="min-w-0 space-y-6">
           <section className="card p-4">
             <h2 className="font-display text-[17px] font-semibold">MMDA depth bands</h2>
             <ul className="mt-3 space-y-2">

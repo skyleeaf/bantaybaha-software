@@ -1,10 +1,7 @@
+import { useElementWidth } from "../hooks/useElementWidth";
 import { areaPath, linePath, scale, type Point } from "../lib/chart";
 import { formatClock, formatDepth } from "../lib/format";
 import type { Reading } from "../lib/types";
-
-const W = 760;
-const H = 240;
-const PAD = { top: 18, right: 14, bottom: 30, left: 42 };
 
 interface Props {
   readings: Reading[];
@@ -12,6 +9,8 @@ interface Props {
 }
 
 export function DepthTrendChart({ readings, warmup }: Props) {
+  const { ref, width } = useElementWidth<HTMLElement>(760);
+
   if (readings.length === 0) {
     return (
       <div className="flex h-[240px] items-center justify-center rounded-[4px] border border-dashed border-line-strong bg-surface-2/40 text-[13px] text-muted">
@@ -19,6 +18,15 @@ export function DepthTrendChart({ readings, warmup }: Props) {
       </div>
     );
   }
+
+  const W = width;
+  const H = width < 480 ? 220 : 240;
+  const PAD = {
+    top: 18,
+    right: width < 480 ? 8 : 14,
+    bottom: 28,
+    left: width < 480 ? 34 : 42,
+  };
 
   const values = readings.map((reading) => reading.filtered_depth_cm ?? 0);
   const maxValue = Math.max(60, ...values) + 8;
@@ -37,7 +45,7 @@ export function DepthTrendChart({ readings, warmup }: Props) {
   const fill = areaPath(points, closing);
 
   return (
-    <figure className="w-full">
+    <figure ref={ref} className="w-full">
       <svg
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
@@ -65,7 +73,7 @@ export function DepthTrendChart({ readings, warmup }: Props) {
               x={PAD.left - 8}
               y={y(tick) + 3.5}
               textAnchor="end"
-              className="fill-[var(--color-muted)] font-mono text-[10px]"
+              className="fill-[var(--color-muted)] font-mono text-[11px]"
             >
               {tick}
             </text>
@@ -75,7 +83,7 @@ export function DepthTrendChart({ readings, warmup }: Props) {
           x={PAD.left - 8}
           y={PAD.top - 6}
           textAnchor="end"
-          className="fill-[var(--color-muted)] font-mono text-[9px]"
+          className="fill-[var(--color-muted)] font-mono text-[10px]"
         >
           cm
         </text>
@@ -96,7 +104,7 @@ export function DepthTrendChart({ readings, warmup }: Props) {
             x={x(index)}
             y={H - 8}
             textAnchor={index === 0 ? "start" : index === readings.length - 1 ? "end" : "middle"}
-            className="fill-[var(--color-muted)] font-mono text-[10px]"
+            className="fill-[var(--color-muted)] font-mono text-[11px]"
           >
             {formatClock(readings[index].scenario_time)}
           </text>
